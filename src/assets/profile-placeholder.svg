@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#E6EEF8"/>
+      <stop offset="1" stop-color="#DDEBF4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)" rx="20"/>
+  <g transform="translate(40,40)" fill="#8AA6C9">
+    <circle cx="120" cy="80" r="52" />
+    <rect x="40" y="156" width="160" height="92" rx="12" fill="#CFE0EE" />
+  </g>
+  <text x="160" y="296" font-family="Inter, Arial" font-size="14" text-anchor="middle" fill="#6B7280">Profile</text>
+</svg>

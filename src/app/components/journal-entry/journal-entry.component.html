@@ -1,0 +1,52 @@
+<article 
+  class="journal-card" 
+  *ngIf="entry"
+  [@cardHover]="cardState"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  [routerLink]="'/project/' + entry.slug"
+  role="link"
+  tabindex="0">
+  
+  <!-- Cover Image -->
+  <div class="card-image-container">
+    <img 
+      [src]="entry.coverImage.src" 
+      [alt]="entry.coverImage.alt"
+      class="card-image"
+      loading="lazy">
+    <div class="date-stamp">{{ entry.date }}</div>
+  </div>
+
+  <!-- Card Content -->
+  <div class="card-content">
+    <div class="card-header">
+      <h3 class="card-title">{{ entry.title }}</h3>
+      <p class="card-subtitle">{{ entry.subtitle }}</p>
+    </div>
+
+    <!-- Location Info -->
+    <div class="location-info">
+      <span class="location-icon">📍</span>
+      <span class="location-text">{{ entry.location }}</span>
+    </div>
+
+    <!-- Tags -->
+    <div class="tags-container">
+      <app-badge 
+        *ngFor="let tag of entry.tags" 
+        [label]="tag" 
+        variant="outline">
+      </app-badge>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="tech-stack">
+      <app-badge 
+        *ngFor="let tech of entry.techStack" 
+        [label]="tech" 
+        variant="secondary">
+      </app-badge>
+    </div>
+  </div>
+</article>

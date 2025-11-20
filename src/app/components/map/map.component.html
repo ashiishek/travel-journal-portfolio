@@ -1,0 +1,87 @@
+<div class="map-container">
+  <svg 
+    class="world-map" 
+    [attr.viewBox]="mapViewBox"
+    role="img"
+    aria-label="World map showing journal entry locations">
+    
+    <!-- Map background -->
+    <rect width="1000" height="600" fill="var(--map-bg)" class="map-background"/>
+    
+    <!-- Grid lines for reference (optional) -->
+    <g class="grid-lines" opacity="0.1">
+      <line x1="0" y1="150" x2="1000" y2="150" stroke="currentColor" stroke-width="1"/>
+      <line x1="0" y1="300" x2="1000" y2="300" stroke="currentColor" stroke-width="1"/>
+      <line x1="0" y1="450" x2="1000" y2="450" stroke="currentColor" stroke-width="1"/>
+      <line x1="250" y1="0" x2="250" y2="600" stroke="currentColor" stroke-width="1"/>
+      <line x1="500" y1="0" x2="500" y2="600" stroke="currentColor" stroke-width="1"/>
+      <line x1="750" y1="0" x2="750" y2="600" stroke="currentColor" stroke-width="1"/>
+    </g>
+
+    <!-- Pin markers for each entry -->
+    <g class="pins">
+      <g 
+        *ngFor="let entry of entries"
+        class="pin-group"
+        [class.hovered]="hoveredPin === entry.id"
+        (mouseenter)="onPinHover(entry.id)"
+        (mouseleave)="onPinLeave()">
+        
+        <!-- Pin circle -->
+        <circle 
+          class="pin-outer"
+          [attr.cx]="getXCoordinate(entry.coordinates.lng)"
+          [attr.cy]="getYCoordinate(entry.coordinates.lat)"
+          r="12"
+          fill="var(--accent-primary)"
+          opacity="0.8"/>
+        
+        <circle 
+          class="pin-inner"
+          [attr.cx]="getXCoordinate(entry.coordinates.lng)"
+          [attr.cy]="getYCoordinate(entry.coordinates.lat)"
+          r="6"
+          fill="var(--text-on-accent)"/>
+        
+        <!-- Tooltip (visible on hover) -->
+        <g class="tooltip" *ngIf="hoveredPin === entry.id">
+          <rect 
+            [attr.x]="getXCoordinate(entry.coordinates.lng) - 80"
+            [attr.y]="getYCoordinate(entry.coordinates.lat) - 50"
+            width="160"
+            height="45"
+            rx="6"
+            fill="var(--bg-primary)"
+            stroke="var(--border-color)"
+            stroke-width="1"/>
+          
+          <text 
+            [attr.x]="getXCoordinate(entry.coordinates.lng)"
+            [attr.y]="getYCoordinate(entry.coordinates.lat) - 28"
+            text-anchor="middle"
+            class="tooltip-title"
+            fill="var(--text-primary)">
+            {{ entry.location }}
+          </text>
+          
+          <text 
+            [attr.x]="getXCoordinate(entry.coordinates.lng)"
+            [attr.y]="getYCoordinate(entry.coordinates.lat) - 12"
+            text-anchor="middle"
+            class="tooltip-date"
+            fill="var(--text-secondary)">
+            {{ entry.date }}
+          </text>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Legend -->
+  <div class="map-legend">
+    <div class="legend-item">
+      <span class="legend-pin">📍</span>
+      <span class="legend-text">Click on a location to view details</span>
+    </div>
+  </div>
+</div>

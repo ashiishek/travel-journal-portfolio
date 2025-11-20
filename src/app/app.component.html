@@ -1,0 +1,12 @@
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<app-header></app-header>
+
+<main 
+  id="main-content"
+  class="main-content"
+  [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</main>
+
+<app-footer></app-footer>

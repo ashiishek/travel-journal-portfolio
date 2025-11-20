@@ -1,0 +1,62 @@
+<div class="journal-list-container">
+  <!-- Filter Section -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <h4 class="filter-title">Filter by Tags</h4>
+      <div class="filter-chips">
+        <button 
+          *ngFor="let tag of allTags"
+          class="filter-chip"
+          [class.active]="isTagSelected(tag)"
+          (click)="toggleTag(tag)"
+          [attr.aria-pressed]="isTagSelected(tag)">
+          {{ tag }}
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h4 class="filter-title">Filter by Tech Stack</h4>
+      <div class="filter-chips">
+        <button 
+          *ngFor="let tech of allTechStack"
+          class="filter-chip"
+          [class.active]="isTechSelected(tech)"
+          (click)="toggleTech(tech)"
+          [attr.aria-pressed]="isTechSelected(tech)">
+          {{ tech }}
+        </button>
+      </div>
+    </div>
+
+    <button 
+      *ngIf="hasActiveFilters"
+      class="clear-filters-btn"
+      (click)="clearFilters()"
+      aria-label="Clear all filters">
+      ✕ Clear Filters
+    </button>
+  </div>
+
+  <!-- Results Count -->
+  <div class="results-info">
+    <p>
+      <span *ngIf="filteredEntries.length > 0">Showing {{ filteredEntries.length }}</span>
+      <span *ngIf="filteredEntries.length === 0">No</span>
+      result{{ filteredEntries.length !== 1 ? 's' : '' }}
+    </p>
+  </div>
+
+  <!-- Journal Grid -->
+  <div class="journal-grid">
+    <app-journal-entry 
+      *ngFor="let entry of filteredEntries"
+      [entry]="entry">
+    </app-journal-entry>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredEntries.length === 0">
+    <p class="empty-message">No entries match your filters. Try clearing filters to see all entries.</p>
+  </div>
+</div>

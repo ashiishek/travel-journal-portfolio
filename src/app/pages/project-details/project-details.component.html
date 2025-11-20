@@ -1,0 +1,117 @@
+<div class="project-details" *ngIf="entry">
+  <!-- Full-bleed Cover Image -->
+  <div class="cover-section">
+    <img 
+      [src]="entry.coverImage.src" 
+      [alt]="entry.coverImage.alt"
+      class="cover-image">
+    <div class="cover-overlay">
+      <h1 class="cover-title">{{ entry.title }}</h1>
+      <p class="cover-subtitle">{{ entry.subtitle }}</p>
+      <div class="cover-meta">
+        <span class="meta-item">📍 {{ entry.location }}</span>
+        <span class="meta-item">📅 {{ entry.date }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- Sticky Section Navigation -->
+    <nav class="section-nav" role="navigation" aria-label="Project sections">
+      <button 
+        *ngFor="let section of ['story', 'highlights', 'tech', 'gallery', 'links']"
+        class="nav-button"
+        [class.active]="activeSection === section"
+        (click)="onSectionClick(section)"
+        [attr.aria-pressed]="activeSection === section">
+        {{ section | titlecase }}
+      </button>
+    </nav>
+
+    <!-- Content Sections -->
+    <div class="sections-container">
+      <!-- Story Section -->
+      <section class="content-section" *ngIf="activeSection === 'story'">
+        <h2>Project Story</h2>
+        <div class="story-content">{{ entry.story }}</div>
+      </section>
+
+      <!-- Highlights Section -->
+      <section class="content-section" *ngIf="activeSection === 'highlights'">
+        <h2>Key Highlights</h2>
+        <ul class="highlights-list">
+          <li *ngFor="let highlight of entry.highlights" class="highlight-item">
+            {{ highlight }}
+          </li>
+        </ul>
+      </section>
+
+      <!-- Tech Stack Section -->
+      <section class="content-section" *ngIf="activeSection === 'tech'">
+        <h2>Tech Stack</h2>
+        <div class="tech-grid">
+          <app-badge 
+            *ngFor="let tech of entry.techStack"
+            [label]="tech"
+            variant="primary">
+          </app-badge>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section class="content-section" *ngIf="activeSection === 'gallery'">
+        <h2>Gallery</h2>
+        <div class="gallery-container">
+          <div class="gallery-main">
+            <img 
+              [src]="entry.gallery[currentGalleryIndex].src"
+              [alt]="entry.gallery[currentGalleryIndex].alt"
+              class="gallery-image">
+            <p class="gallery-caption" *ngIf="entry.gallery[currentGalleryIndex].description">
+              {{ entry.gallery[currentGalleryIndex].description }}
+            </p>
+          </div>
+
+          <!-- Gallery Controls -->
+          <div class="gallery-controls">
+            <button 
+              class="gallery-btn prev"
+              (click)="prevGalleryImage()"
+              [disabled]="currentGalleryIndex === 0"
+              aria-label="Previous image">
+              ←
+            </button>
+            <div class="gallery-dots">
+              <button 
+                *ngFor="let img of entry.gallery; let i = index"
+                class="dot"
+                [class.active]="currentGalleryIndex === i"
+                (click)="goToGalleryImage(i)"
+                [attr.aria-label]="'View image ' + (i + 1)">
+              </button>
+            </div>
+            <button 
+              class="gallery-btn next"
+              (click)="nextGalleryImage()"
+              [disabled]="currentGalleryIndex === entry.gallery.length - 1"
+              aria-label="Next image">
+              →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Links Section -->
+      <section class="content-section" *ngIf="activeSection === 'links'">
+        <h2>Project Links</h2>
+        <ul class="links-list">
+          <li *ngFor="let link of entry.links" class="link-item">
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+              {{ link.label }} →
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

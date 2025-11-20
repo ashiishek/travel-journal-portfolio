@@ -1,0 +1,34 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero" role="banner">
+    <div class="hero-content">
+      <h2 class="hero-title">Travel Journal</h2>
+      <p class="hero-subtitle">Explore my global career journey and professional adventure</p>
+      <button class="hero-button" (click)="onStartJourney()" aria-label="Start the journey to view all projects">
+        Start the Journey →
+      </button>
+    </div>
+  </section>
+
+  <!-- Featured Entry -->
+  <section class="featured-section" *ngIf="featuredEntry">
+    <h2 class="section-title">Featured Project</h2>
+    <div class="featured-container">
+      <app-journal-entry [entry]="featuredEntry"></app-journal-entry>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready for more?</h2>
+      <p>Dive into the full collection of projects and explore the technologies behind each chapter.</p>
+      <button 
+        class="cta-button secondary"
+        (click)="onStartJourney()"
+        aria-label="View the full journey">
+        Explore Full Journey
+      </button>
+    </div>
+  </section>
+</div>
